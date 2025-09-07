@@ -1,12 +1,19 @@
+import { Route, Routes } from "react-router-dom"
+import Home from "./components/Home"
 
 function App() {
  
 
   return (
     <>
-     <h1 className="text-2xl text-red-50">Hello World</h1>
+      <div  className="h-screen w-screen">
+        
+        <Routes>
+           <Route path="/" element={<Home/>}/>
+        </Routes>
+      </div>
     </>
   )
 }
-
+  
 export default App
