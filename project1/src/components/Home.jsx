@@ -1,11 +1,18 @@
+import Sidebar from "./partials/Sidebar";
+import Topbar from "./partials/Topbar";
 
 function Home(){
     document.title ="MOVIE APP | HOME"
     return(
-        <div>
-            <h1>Home</h1>
-        </div>
+       <>
+         <Sidebar/>   
+         <div className="w-[78%] h-full">
+          <Topbar/>
+         </div>
+
+       </>
     )
+      
 }
 
 export default Home;
