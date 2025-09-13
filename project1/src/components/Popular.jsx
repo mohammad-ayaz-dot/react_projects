@@ -6,8 +6,10 @@ import { useEffect, useState } from "react"
 import axios from "../utils/axios"
 import { Cards } from "./partials/Cards"
 import InfiniteScroll from "react-infinite-scroll-component"
+import Loading from "./Loading"
 
 export default function Popular(){
+    document.title = "MOVIE APP | Popular "
     const navigate = useNavigate()
     const [category , setCategory] = useState("tv");
     const [popular, setPopular]  = useState([])
@@ -75,5 +77,5 @@ export default function Popular(){
             
 
       </div>
-    ) : <h1>Loading</h1>
+    ) : <Loading/>
 }

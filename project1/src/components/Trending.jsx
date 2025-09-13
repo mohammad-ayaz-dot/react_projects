@@ -5,14 +5,18 @@ import { useEffect, useState } from "react"
 import axios from "../utils/axios"
 import { Cards } from "./partials/Cards"
 import InfiniteScroll from "react-infinite-scroll-component"
+import Loading from "./Loading"
 
 export default function Trending(){
+    document.title = "MOVIE APP | Trending "
     const navigate = useNavigate()
     const [category , setCategory] = useState("all");
     const [duration, setDuration]  = useState("day")
     const [trending, setTrending]  = useState([])
     const [page,setPage] = useState(1)
     const [hasMore,setHasMore] = useState(true)
+
+
 
          const GetTrending = async()=>{
        try{
@@ -76,5 +80,5 @@ export default function Trending(){
             
 
       </div>
-    ) : <h1>Loading</h1>
+    ) : <Loading/>
 }
