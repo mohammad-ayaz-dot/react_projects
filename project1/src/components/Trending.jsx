@@ -4,18 +4,26 @@ import Dropdown from "./partials/Dropdown"
 import { useEffect, useState } from "react"
 import axios from "../utils/axios"
 import { Cards } from "./partials/Cards"
+import InfiniteScroll from "react-infinite-scroll-component"
 
 export default function Trending(){
     const navigate = useNavigate()
     const [category , setCategory] = useState("all");
     const [duration, setDuration]  = useState("day")
     const [trending, setTrending]  = useState([])
+    const [page,setPage] = useState(1)
+    const [hasMore,setHasMore] = useState(true)
 
          const GetTrending = async()=>{
        try{
-         const {data} = await axios.get(`trending/${category}/${duration}`)
+         const {data} = await axios.get(`trending/${category}/${duration}?page=${page}`)
             //  console.log(data)
-          setTrending(data.results)
+        if(page<1000 && data.results.length>0){
+             setTrending(prev => [...prev,...data.results])
+             setPage((prev)=> prev+1)
+        }else{
+            setHasMore(false)
+        }
             
        }
        catch(e){
@@ -23,13 +31,24 @@ export default function Trending(){
        }
     }
 
+    const refreshHandler = ()=>{
+        if(trending.length ===0){
+            GetTrending();
+        }
+        else{
+            setPage(1);
+            setTrending([])
+            GetTrending()
+        }
+    }
+
     useEffect(()=>{
-        GetTrending();
+       refreshHandler()
     },[category,duration])
  
     return trending.length>0?(
-            <div className="px-[2%] w-screen h-screen overflow-hidden overflow-y-auto">
-            <div className=" w-full flex items-cente justify-between">
+            <div className=" w-screen h-screen">
+            <div className=" px-[2%] w-full flex items-center justify-between">
                 <h1 className=" w-[20%] text-2xl text-zinc-400 font-semibold">
                     <i onClick={()=> navigate(-1)} className="hover:text-[#6556CD] ri-arrow-left-line">
                     </i>{" "}
@@ -45,9 +64,16 @@ export default function Trending(){
               </div>
            </div>
             
-            <div>
-                <Cards data={trending}/>
-            </div>
+            
+                <InfiniteScroll
+                dataLength={trending.length}
+                next={GetTrending}
+                hasMore={hasMore}
+                loader={<h1>Loading</h1>}
+                >
+                    <Cards data={trending}/>
+                </InfiniteScroll>
+            
 
       </div>
     ) : <h1>Loading</h1>

@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 export function Cards({data ,title}){
     return(
-        <div className="flex flex-wrap w-full">
+        <div className="flex flex-wrap w-full h-full px-[2%] bg-[#1F1E24]">
             {data.map(cardData=>(
                 <Link className="w-[20vw] mr-[3%] mb-[3%]" key={cardData.id}>
                     <img 
@@ -13,7 +13,7 @@ export function Cards({data ,title}){
     
                           cardData.title ||
                           cardData.name ||
-                          cardDataorignal_name ||
+                          cardData.orignal_name ||
                           cardData.original_title
                   }
                    </h1>
