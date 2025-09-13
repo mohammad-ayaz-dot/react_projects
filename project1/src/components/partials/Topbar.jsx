@@ -35,7 +35,7 @@ export default function Topbar(){
            {query.length>0 && (
              <i 
              onClick={()=>setQuery("")}
-             className="absolute right-0 text-3xl text-zinc-400 ri-close-fill"></i>
+             className="absolute right-[20%] text-3xl text-zinc-400 ri-close-fill"></i>
            )}
             {query?(
             <div className=" absolute w-[60%] max-h-[50vh] bg-zinc-200 top-[100%] left-[5%] overflow-auto">
