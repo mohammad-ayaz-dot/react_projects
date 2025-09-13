@@ -12,7 +12,6 @@ export default function TvShows(){
     document.title = "tvShows APP | Tv Shows "
     const navigate = useNavigate()
     const [category , setCategory] = useState("airing_today");
-    const [duration, setDuration]  = useState("day")
     const [tvShows, setTvShows]  = useState([])
     const [page,setPage] = useState(1)
     const [hasMore,setHasMore] = useState(true)
@@ -49,7 +48,7 @@ export default function TvShows(){
 
     useEffect(()=>{
        refreshHandler()
-    },[category,duration])
+    },[category])
  
     return tvShows.length>0?(
             <div className=" w-screen h-screen">
