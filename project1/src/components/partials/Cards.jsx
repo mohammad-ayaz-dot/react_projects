@@ -1,15 +1,22 @@
 import { Link } from "react-router-dom";
 
-export function Cards({data}){
+export function Cards({data ,title}){
     return(
-        <div>
+        <div className="flex flex-wrap w-full">
             {data.map(cardData=>(
-                <Link id={cardData.id}>{
+                <Link className="w-[20vw] mr-[3%] mb-[3%]" key={cardData.id}>
+                    <img 
+                    className="h-[40vh] shadow[(8px_17px_38px_2px_rgba(0,0,0,.5)]"
+                    src={`https://image.tmdb.org/t/p/original/${cardData.backdrop_path || cardData.profile_path}`} alt="Movie || Series Poster" />
+                   <h1 className="text-2xl text-zinc-400 mt-3 font-semibold">
+                     {
+    
                           cardData.title ||
                           cardData.name ||
                           cardDataorignal_name ||
                           cardData.original_title
-                }
+                  }
+                   </h1>
                 </Link>
             ))}
         </div>
