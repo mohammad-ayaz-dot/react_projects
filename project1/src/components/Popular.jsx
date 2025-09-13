@@ -48,11 +48,11 @@ export default function Popular(){
  
     return popular.length>0?(
             <div className=" w-screen h-screen">
-            <div className=" px-[2%] w-full flex items-center justify-between">
+            <div className=" pl-[2%] w-full flex items-center justify-between">
                 <h1 className=" w-[20%] text-2xl text-zinc-400 font-semibold">
                     <i onClick={()=> navigate(-1)} className="hover:text-[#6556CD] ri-arrow-left-line">
                     </i>{" "}
-                    popular
+                    Popular
                     </h1>
 
               <div className="flex items-center w-[70%]">

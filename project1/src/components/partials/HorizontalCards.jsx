@@ -21,7 +21,7 @@ export default function HorizontalCards({trendingData}){
              
                          <p className="mt-1 mb-1 text-sm text-white">
                              {
-                                 data?.overview.slice(0,40)
+                                 data?.overview?.slice(0,40)
                              }...<span className="text-blue-400">more</span> 
                          </p>
                     </div>
