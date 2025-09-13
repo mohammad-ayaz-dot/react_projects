@@ -24,21 +24,21 @@ export default function Topbar(){
     },[query])
 
     return(
-        <div className="w-full h-[10vh] relative flex justify-start items-center ml-[15%]">
+        <div className="w-[80%] h-[10vh] relative flex items-center mx-auto">
             <i className="text-3xl text-zinc-400 ri-search-line"></i>
             
             <input 
             onChange={(e)=>setQuery(e.target.value)}
             value={query}
-            className="w-[60%] mx-8 p-5 text-zinc-200 text-xl rounded-2xl outline-none border-none" type="text" placeholder="search anythig" />
+            className="w-[60%] mx-6 p-5 text-zinc-200 text-xl rounded-2xl outline-none border-none" type="text" placeholder="search anythig" />
             
            {query.length>0 && (
              <i 
              onClick={()=>setQuery("")}
-             className="text-3xl text-zinc-400 ri-close-fill"></i>
+             className="absolute right-0 text-3xl text-zinc-400 ri-close-fill"></i>
            )}
             {query?(
-            <div className=" absolute w-[60%] max-h-[50vh] bg-zinc-200 top-[90%] overflow-auto">
+            <div className=" absolute w-[60%] max-h-[50vh] bg-zinc-200 top-[100%] left-[5%] overflow-auto">
                 {searches.map((ele)=> (  
               
               <Link key={ele.id} className="hover:text-black hover:bg-zinc-300 duration-300 flex text-zinc-600 font-semibold p-8 w-[100%] justify-start items-center border-b-2 border-zinc-100">
