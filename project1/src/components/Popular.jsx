@@ -4,7 +4,7 @@ import Topbar from "./partials/Topbar"
 import Dropdown from "./partials/Dropdown"
 import { useEffect, useState } from "react"
 import axios from "../utils/axios"
-import { Cards } from "./partials/Cards"
+import  Cards  from "./partials/Cards"
 import InfiniteScroll from "react-infinite-scroll-component"
 import Loading from "./Loading"
 
@@ -54,7 +54,7 @@ export default function Popular(){
                 <h1 className=" w-[20%] text-2xl text-zinc-400 font-semibold">
                     <i onClick={()=> navigate(-1)} className="hover:text-[#6556CD] ri-arrow-left-line">
                     </i>{" "}
-                    Popular
+                    Popular <small className="text-sm">{` (${category})`}</small>
                     </h1>
 
               <div className="flex items-center w-[70%]">

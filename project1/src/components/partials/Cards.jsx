@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-export function Cards({data ,title}){
+export default function Cards({data ,title}){
     return(
         <div className="flex flex-wrap w-full h-full px-[2%] bg-[#1F1E24]">
             {data.map(cardData=>(
