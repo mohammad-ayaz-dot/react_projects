@@ -3,6 +3,7 @@ import Sidebar from "./partials/Sidebar";
 import Topbar from "./partials/Topbar";
 import axios from ".././utils/axios";
 import Hero from "./partials/Hero";
+import HorizontalCards from "./partials/HorizontalCards";
 
 function Home(){
     document.title ="MOVIE APP | HOME"
@@ -28,10 +29,10 @@ function Home(){
     return heroWallpaper ?(
        <>
          <Sidebar/>   
-         
          <div className="w-[78%] h-full">
           <Topbar/>
           <Hero data={heroWallpaper}/>
+          <HorizontalCards/>
          </div>
 
        </>

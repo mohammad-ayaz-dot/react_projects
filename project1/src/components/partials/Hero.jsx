@@ -12,7 +12,7 @@ export default function Hero({data}){
             backgroundSize:"cover",
             backgroundRepeat:"no-repeat"
 
-        }} className="w-full h-[55vh]  flex flex-col justify-end items-start p-[5%]">
+        }} className="w-full h-[50vh]  flex flex-col justify-end items-start p-[5%]">
             <h1 className=" text-3xl font-bold text-white">
                  {       
             (data.title ||
