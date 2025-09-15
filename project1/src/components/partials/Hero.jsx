@@ -24,8 +24,8 @@ export default function Hero({data}){
 
             <p className="w-[70%] text-white">
                 {
-                    data?.overview.slice(0,200)
-                }...<Link>more</Link>
+                    data?.overview?.slice(0,200)
+                }.. <Link to={`/${data.media_type}/details/${data.id}`} className="text-blue-400">more</Link>
             </p>
             <p className=" mt-5 mb-3 text-white flex gap-x-5">
                 <i className="text-yellow-200 ri-megaphone-fill">{data.release_date || "No Information"}</i>

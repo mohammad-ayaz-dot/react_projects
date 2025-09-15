@@ -71,7 +71,7 @@ export default function Movie(){
                 hasMore={hasMore}
                 loader={<h1>Loading</h1>}
                 >
-                    <Cards data={movie}/>
+                    <Cards data={movie} title={"movie"}/>
                 </InfiniteScroll>
             
 

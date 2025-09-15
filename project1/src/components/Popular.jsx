@@ -72,7 +72,7 @@ export default function Popular(){
                 hasMore={hasMore}
                 loader={<h1>Loading</h1>}
                 >
-                    <Cards data={popular}/>
+                    <Cards data={popular} />
                 </InfiniteScroll>
             
 

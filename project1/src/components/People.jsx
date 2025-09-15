@@ -71,7 +71,7 @@ export default function People(){
                 hasMore={hasMore}
                 loader={<h1>Loading</h1>}
                 >
-                    <Cards data={people}/>
+                    <Cards data={people} title={"person"}/>
                 </InfiniteScroll>
             
 

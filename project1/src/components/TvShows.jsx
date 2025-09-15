@@ -74,7 +74,7 @@ export default function TvShows(){
                 hasMore={hasMore}
                 loader={<h1>Loading</h1>}
                 >
-                    <Cards data={tvShows}/>
+                    <Cards data={tvShows} title={"tv"}/>
                 </InfiniteScroll>
             
 

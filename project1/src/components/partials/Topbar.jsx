@@ -38,10 +38,10 @@ export default function Topbar(){
              className="absolute right-[20%] text-3xl text-zinc-400 ri-close-fill"></i>
            )}
             {query?(
-            <div className=" absolute w-[60%] max-h-[50vh] bg-zinc-200 top-[100%] left-[5%] overflow-auto">
+            <div className=" z-1 absolute w-[60%] max-h-[50vh] bg-zinc-200 top-[100%] left-[5%] overflow-auto">
                 {searches.map((ele)=> (  
               
-              <Link key={ele.id} className="hover:text-black hover:bg-zinc-300 duration-300 flex text-zinc-600 font-semibold p-8 w-[100%] justify-start items-center border-b-2 border-zinc-100">
+              <Link to={`/${ele.media_type}/details/${ele.id}`} key={ele.id} className="hover:text-black hover:bg-zinc-300 duration-300 flex text-zinc-600 font-semibold p-8 w-[100%] justify-start items-center border-b-2 border-zinc-100">
                    <img
                    className=" w-[15vh] h-[15vh] object-cover rounded mr-5 shadow-2xl "
                     src={ele.backdrop_path 
