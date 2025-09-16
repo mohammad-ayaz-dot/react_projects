@@ -7,6 +7,7 @@ import {useNavigate, useParams, Link, Outlet} from "react-router-dom"
 import { useEffect } from "react"
 import Loading from "./Loading"
 import HorizontalCards from "../components/partials/HorizontalCards"
+import noImage from "/noImage.jpg"
 
 
 export default function TvDetails(){
@@ -170,7 +171,12 @@ export default function TvDetails(){
                {info.details?.seasons?.length > 0 ?info.details?.seasons.map(s=> (
                 <div className="mr-[2%]">  
                     <img key={s.id} className="shadow-[8px_17px_38px_2pxrgba(0,0,0,.5)] object-cover min-w-[10vw] h-[25vh]" 
-                     src={`https://image.tmdb.org/t/p/original/${s.poster_path}`}  alt="Season Poster" />
+                     src={
+                        s.poster_path?
+                        `https://image.tmdb.org/t/p/original/${s.poster_path}`
+                        : noImage
+                    }  
+                    alt="Season Poster" />
 
                     <h1 className="text-2xl text-zinc-300 mt-3 font-semibold">
                      {

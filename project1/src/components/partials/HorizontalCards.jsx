@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom"
-
+import noImage from "/noImage.jpg"
+ 
 export default function HorizontalCards({trendingData}){
 
     return(
@@ -8,7 +9,13 @@ export default function HorizontalCards({trendingData}){
                    
                    <Link to={`/${data.media_type}/details/${data.id}`} key={data.id} className="min-w-[15%] h-[28vh] mr-3  bg-zinc-900">
                       
-                        <img className="w-full h-[40%] object-cover" src={`https://image.tmdb.org/t/p/original/${data.backdrop_path || data.profile_path}`} alt="Movie Image" />
+                        <img className="w-full h-[40%] object-cover" 
+                        src=
+                        { data.backdrop_path || data.profile_path ?`https://image.tmdb.org/t/p/original/${data.backdrop_path || data.profile_path}`
+                       
+                       :noImage
+                    } 
+                    alt="Movie Image" />
                        
                         <h1 className="font-semibold   text-white">
                          {        

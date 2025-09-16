@@ -31,7 +31,7 @@ export default function Hero({data}){
                 <i className="text-yellow-200 ri-megaphone-fill">{data.release_date || "No Information"}</i>
                 <i className="ml-5 text-yellow-200 ri-album-fill">{data.media_type.toUpperCase()}</i>
             </p>
-            <Link className="mt-5 bg-[#6556CD] p-4 rounded text-white font-semibold">
+            <Link to={`${data.media_type}/details/${data.id}/trailer`} className="mt-5 bg-[#6556CD] p-4 rounded text-white font-semibold">
             {" "}
             Watch Trailer
             </Link>
