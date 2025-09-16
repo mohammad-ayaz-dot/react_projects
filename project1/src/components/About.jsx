@@ -56,9 +56,6 @@ export default function About() {
           </motion.div>
         </div>
 
-        <p className="mt-10 text-sm text-gray-500">
-          Built with ❤️ using React, TailwindCSS & Framer Motion.
-        </p>
       </motion.div>
     </div>
   );

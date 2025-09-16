@@ -11,6 +11,7 @@ import PersonDetails from "./components/PersonDetail"
 import Trailer from "./components/partials/Trailer"
 import NotFound from "./components/NotFound"
 import AboutPage from "./components/About"
+import  Contact  from "./components/Contact"
 
 function App() {
   
@@ -39,7 +40,9 @@ function App() {
            <Route path="/person" element={<People/>}/>
            <Route path="/person/details/:id" element={<PersonDetails/>}/>
 
-            <Route path="/about" element={<AboutPage/>}/>
+          <Route path="/about" element={<AboutPage/>}/>
+
+          <Route path="/contact" element={<Contact/>}/>
           
            <Route path="*" element={<NotFound/>}/>
 

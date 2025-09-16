@@ -49,7 +49,7 @@
               <i className="mr-2 ri-information-fill"></i> About
               </Link>
               
-              <Link className="hover:bg-[#6556CD] hover:text-white duration-300 rounded-lg p-3">
+              <Link to="/contact" className="hover:bg-[#6556CD] hover:text-white duration-300 rounded-lg p-3">
               <i className="mr-2 ri-phone-fill"></i>Contact Us
               </Link>
               
