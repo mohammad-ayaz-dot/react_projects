@@ -1,14 +1,13 @@
 
 import {useDispatch, useSelector} from "react-redux"
 import { asyncLoadMovie, removemovie } from "../store/actions/movieAction"
-import {useNavigate, useParams, Link, useLocation} from "react-router-dom"
+import {useNavigate, useParams, Link, Outlet} from "react-router-dom"
 import { useEffect } from "react"
 import Loading from "./Loading"
 import HorizontalCards from "../components/partials/HorizontalCards"
 
 
 export default function MovieDetails(){
-    const pathname = useLocation()
     const {id} = useParams();
     const dispatch = useDispatch();
     const {info} = useSelector(state => state.movie )
@@ -34,7 +33,7 @@ export default function MovieDetails(){
             backgroundSize:"cover",
             backgroundRepeat:"no-repeat"
 
-        }} className="w-screen h-[180vh] px-[10%] ">
+        }} className="w-screen h-[180vh] px-[10%] relative ">
 
             {/* Part 1 navigation */}
             <nav className="w-full h-[10vh] text-zinc-100 flex gap-10 items-center text-xl">
@@ -110,7 +109,7 @@ export default function MovieDetails(){
                             <h1 className=" text-2xl mt-5 mb-3"> Movie Translated</h1>
                             <p className="mb-10">{info?.translation.join(", ")}</p>
 
-                            <Link className="p-3 bg-[#6556cd] rounded-lg" to={`${pathname}/trailer`}>
+                            <Link className="p-3 bg-[#6556cd] rounded-lg" to={`trailer`}>
                             <i className="text-xl mr-1 ri-play-fill"></i>
                             Play Trailer</Link>
 
@@ -162,13 +161,15 @@ export default function MovieDetails(){
             </div>
 
             {/* Part 4 Recomendatons and similar stuf */}
-            <hr  className="mt-5 mb-5 border-none h-[1px] bg-zinc-500" />
+             <hr  className="mt-5 mb-5 border-none h-[1px] bg-zinc-500" />
             <h1 className="text-2xl font-semibold text-white ">
                 Recommendations and Similar Stuff
             </h1>
             <HorizontalCards trendingData ={
                 info?.recomendations.length > 0 ?info.recomendations:info.similar
             }/>
+
+            <Outlet/>
         </div> 
     
     ):<Loading/>

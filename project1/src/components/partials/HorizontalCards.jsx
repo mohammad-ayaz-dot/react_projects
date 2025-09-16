@@ -4,7 +4,7 @@ export default function HorizontalCards({trendingData}){
 
     return(
             <div className="w-[100%] flex overflow-y-hidden p-2 ">
-                {trendingData.map((data)=>(
+                {trendingData.length>0 ?trendingData.map((data)=>(
                    
                    <Link to={`/${data.media_type}/details/${data.id}`} key={data.id} className="min-w-[15%] h-[28vh] mr-3  bg-zinc-900">
                       
@@ -25,7 +25,7 @@ export default function HorizontalCards({trendingData}){
                              }...<span className="text-blue-400">more</span> 
                          </p>
                     </Link>
-                ))}
+                )): <h1 className="text-3xl text-white font-bold text-center">NOTHING TO SHOW</h1>}
             </div>
     )
 }
