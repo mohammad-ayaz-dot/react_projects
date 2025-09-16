@@ -46,7 +46,7 @@ function Home(){
       GetTrending()
     },[category])
     
-    console.log(trending)
+    // console.log(trending)
     return heroWallpaper && trending ?(
        <>
          <Sidebar/>   

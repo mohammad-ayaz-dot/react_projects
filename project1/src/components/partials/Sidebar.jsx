@@ -31,7 +31,7 @@
               <i className="mr-2 ri-tv-2-fill"></i>Tv Shows
               </Link>
               
-              <Link to="/people" className="hover:bg-[#6556CD] hover:text-white duration-300 rounded-lg p-3">
+              <Link to="/person" className="hover:bg-[#6556CD] hover:text-white duration-300 rounded-lg p-3">
               <i className="mr-2 ri-team-fill"></i>People
               </Link>
               

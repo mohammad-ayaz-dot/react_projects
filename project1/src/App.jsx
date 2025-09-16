@@ -35,7 +35,7 @@ function App() {
               <Route path="/tv/details/:id/trailer" element={<Trailer/>}/>
            </Route>
           
-           <Route path="/people" element={<People/>}/>
+           <Route path="/person" element={<People/>}/>
            <Route path="/person/details/:id" element={<PersonDetails/>}/>
           
            <Route path="*" element={<NotFound/>}/>

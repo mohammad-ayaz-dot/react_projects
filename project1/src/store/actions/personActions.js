@@ -1,8 +1,8 @@
-export {removeperson} from "../reducers/movieSlice"
+export {removeperson} from "../reducers/personSlice"
 import axios from "../../utils/axios"
-import { loadperson } from "../reducers/movieSlice"
+import { loadperson } from "../reducers/personSlice"
 
-export const asyncLoadMovie  = (id) => async(dispatch,getState)=>{
+export const asyncLoadPerson  = (id) => async(dispatch,getState)=>{
 
     try{
 
@@ -16,9 +16,9 @@ export const asyncLoadMovie  = (id) => async(dispatch,getState)=>{
         let ultimateDetails={
             details:details?.data,
             externalid:externalid?.data,
-            combinedCredits:combinedCredits,
-            tvCredits:tvCredits,
-            movieCredits:movieCredits
+            combinedCredits:combinedCredits?.data,
+            tvCredits:tvCredits?.data,
+            movieCredits:movieCredits?.data
         };
 
         dispatch(loadperson(ultimateDetails))

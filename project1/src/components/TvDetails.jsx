@@ -64,7 +64,7 @@ export default function TvDetails(){
                       <img 
                       
                          className="h-[50vh] shadow[(8px_17px_38px_2px_rgba(0,     0,0,.5)]"
-                         src={`https://image.tmdb.org/t/p/original/${info?.     details?.poster_path ||info?.details?.backdrop_path}     `} 
+                         src={`https://image.tmdb.org/t/p/original/${info?.details?.poster_path ||info?.details?.backdrop_path}`} 
                          alt="Movie || Series Poster" 
                          />
 
@@ -169,8 +169,8 @@ export default function TvDetails(){
              <div className="w-[100%] flex overflow-y-hidden mb-5 p-5">
               
                {info.details?.seasons?.length > 0 ?info.details?.seasons.map(s=> (
-                <div className="mr-[2%]">  
-                    <img key={s.id} className="shadow-[8px_17px_38px_2pxrgba(0,0,0,.5)] object-cover min-w-[10vw] h-[25vh]" 
+                <div key={s.id} className="mr-[2%]">  
+                    <img  className="shadow-[8px_17px_38px_2pxrgba(0,0,0,.5)] object-cover min-w-[10vw] h-[25vh]" 
                      src={
                         s.poster_path?
                         `https://image.tmdb.org/t/p/original/${s.poster_path}`

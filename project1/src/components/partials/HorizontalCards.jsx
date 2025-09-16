@@ -9,7 +9,7 @@ export default function HorizontalCards({trendingData}){
                    
                    <Link to={`/${data.media_type}/details/${data.id}`} key={data.id} className="min-w-[15%] h-[28vh] mr-3  bg-zinc-900">
                       
-                        <img className="w-full h-[40%] object-cover" 
+                        <img className="w-full h-[40%] object-center" 
                         src=
                         { data.backdrop_path || data.profile_path ?`https://image.tmdb.org/t/p/original/${data.backdrop_path || data.profile_path}`
                        
