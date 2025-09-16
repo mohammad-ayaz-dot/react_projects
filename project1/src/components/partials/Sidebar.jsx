@@ -6,7 +6,7 @@
           <div className="w-[25%] h-full border-r-2 border-zinc-400 p-5 overflow-y-scroll ove">
            <h1 className="text-2xl text-white font-bold">
             <i className="text-[#6556CD] text-2xl ri-tv-fill mr-2"></i>
-            <span>SCDB</span>
+            <span>AYDB</span>
            </h1>
 
            <nav className="flex flex-col text-zinc-400 text-xl gap-3">
@@ -45,8 +45,8 @@
               ">Website Information
               </h1> 
 
-              <Link className="hover:bg-[#6556CD] hover:text-white duration-300 rounded-lg p-3"> 
-              <i className="mr-2 ri-information-fill"></i> About SCSDB
+              <Link to="/about" className="hover:bg-[#6556CD] hover:text-white duration-300 rounded-lg p-3"> 
+              <i className="mr-2 ri-information-fill"></i> About
               </Link>
               
               <Link className="hover:bg-[#6556CD] hover:text-white duration-300 rounded-lg p-3">
